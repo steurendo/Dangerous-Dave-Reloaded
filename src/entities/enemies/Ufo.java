@@ -16,7 +16,7 @@ public class Ufo extends MovingEntity {
 
     @Override
     public double getMovementDuration() {
-        return 2.5;
+        return 2.3;
     }
 
     @Override
