@@ -1,6 +1,6 @@
 package entities;
 
-import entities.enemies.Spider;
+import entities.enemies.*;
 import utils.PointD;
 import utils.Timing;
 
@@ -51,8 +51,8 @@ public abstract class MovingEntity extends Entity implements EntityMovements {
     }
 
     public static MovingEntity factory(int texture, int code, int figuresNumber, PointD spawnpoint, double width, double height, int scoreValue, boolean mortal) {
-        MovingEntityFactory[] entitiesClass = {Spider::new};//, Beyblade::new, Virus::new, Matchstick::new, Ufo::new, Hamburger::new, Watermelon::new, Disk::new};
-        if (code >= 0 && code < 1)
+        MovingEntityFactory[] entitiesClass = {Spider::new, Beyblade::new, Virus::new, Matchstick::new, Ufo::new, Hamburger::new, Watermelon::new, Disk::new};
+        if (code >= 0 && code < 8)
             return entitiesClass[code].create(texture, code, figuresNumber, spawnpoint, width, height, scoreValue, mortal);
         return null;
     }
