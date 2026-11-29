@@ -320,7 +320,7 @@ public class LevelsLoader {
                             applyHazardHitbox(entity);
                         entitiesMap[x][y] = entity;
                     } else {
-                        entity = new MovingEntity(textures.getTextureMovingEntities(), tileCodes[tileCode], figuresNumber[tileCode], new PointD(x * 32 + 16, y * 32 + 16), widths[tileCode], heights[tileCode], scoreValues[tileCode], mortals[tileCode]);
+                        entity = MovingEntity.factory(textures.getTextureMovingEntities(), tileCodes[tileCode], figuresNumber[tileCode], new PointD(x * 32 + 16, y * 32 + 16), widths[tileCode], heights[tileCode], scoreValues[tileCode], mortals[tileCode]);
                         movingEntities.add((MovingEntity) entity);
                     }
                 }

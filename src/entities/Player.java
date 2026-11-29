@@ -6,6 +6,8 @@ import utils.Timing;
 import static game.Level.TILES_ALONG_Y;
 
 public class Player {
+    public final static boolean GOD_MODE = true;
+
     public final static double WIDTH = 22;
     public final static double HEIGHT = 30;
     public final static double BOX_HEIGHT = 26;
@@ -398,10 +400,9 @@ public class Player {
         if (location.x - WIDTH / 2 < entity.getHitboxRight() && location.x + WIDTH / 2 > entity.getHitboxLeft() &&
                 location.y - HEIGHT / 2 < entity.getHitboxBottom() && location.y + HEIGHT / 2 > entity.getHitboxTop()) //COLLIDE CON UN'ENTITA'
         {
-            if (entity.isMortal()) {
-                score += entity.getScoreValue(); //IL PLAYER MUORE
+            if (entity.isMortal() && !GOD_MODE) {
+                score += entity.getScoreValue(); // IL PLAYER MUORE
                 die();
-
             } else {
                 if (entity.getCode() == 3) {
                     if (hasTrophy) {
@@ -428,9 +429,8 @@ public class Player {
     }
 
     public boolean checkCollisionWithShoot(Shoot shoot) {
-        PointD shootLocation;
-
-        shootLocation = shoot.getLocation();
+        if (GOD_MODE) return false;
+        PointD shootLocation = shoot.getLocation();
         return (Math.abs(location.x - shootLocation.x) < WIDTH / 2 + 20 &&
                 shootLocation.y > location.y - BOX_HEIGHT / 2 - 3 &&
                 shootLocation.y < location.y + HEIGHT / 2 + 3);

@@ -33,6 +33,6 @@ public class Keyboard extends GLFWKeyCallback {
 
     public static void endFrame() {
         Arrays.fill(pressed, false);
-        if (lockTime > 0) lockTime -= Timing.scale() / 60;
+        if (lockTime > 0) lockTime -= Timing.step();
     }
 }

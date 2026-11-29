@@ -279,6 +279,7 @@ public class ScenarioLevel extends Scenario {
     }
 
     private void collisionsWithMovingEntities() {
+        if (Player.GOD_MODE) return;
         for (MovingEntity entity : model.getCurrentLevel().getMovingEntities())
             if (entity.isVisible() && entity.isAlive() && player.checkCollisionWithEntity(entity))
                 entity.die();
@@ -837,7 +838,7 @@ public class ScenarioLevel extends Scenario {
         Iterator<PickupEffect> iterator = pickupEffects.iterator();
         while (iterator.hasNext()) {
             PickupEffect effect = iterator.next();
-            effect.update(Timing.scale() / 60);
+            effect.update(Timing.step());
             if (effect.isFinished()) iterator.remove();
         }
     }

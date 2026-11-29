@@ -1,22 +1,20 @@
 package entities;
 
+import entities.enemies.Spider;
 import utils.PointD;
 import utils.Timing;
 
-import java.awt.*;
-
-public class MovingEntity extends Entity {
+public abstract class MovingEntity extends Entity implements EntityMovements {
     public final static int DEAD_COUNTER = 150;
-    private final static int SHOOT_RELOAD = 200;
 
-    private final PointD spawnpoint;
-    private final Shoot shoot;
-    private double movingNumber;
-    private boolean alive;
+    protected final PointD spawnpoint;
+    protected final Shoot shoot;
+    protected boolean alive;
     private double deadCounter;
-    private double shootReload;
+    protected double shootReload;
+    private double movementProgress = 0;
 
-    public MovingEntity(int texture, int code, int figuresNumber, PointD spawnpoint, double width, double height, int scoreValue, boolean mortal) {
+    protected MovingEntity(int texture, int code, int figuresNumber, PointD spawnpoint, double width, double height, int scoreValue, boolean mortal) {
         super(texture, code, figuresNumber, spawnpoint.clone(), width, height, scoreValue, mortal);
 
         this.spawnpoint = spawnpoint;
@@ -41,11 +39,22 @@ public class MovingEntity extends Entity {
             textureY += 8;
         textureWidth = 720;
         textureHeight = 304;
-        movingNumber = 0;
         alive = true;
         deadCounter = DEAD_COUNTER;
         shoot = new Shoot();
         shootReload = 0;
+    }
+
+    @FunctionalInterface
+    interface MovingEntityFactory {
+        MovingEntity create(int texture, int code, int figuresNumber, PointD spawnpoint, double width, double height, int scoreValue, boolean mortal);
+    }
+
+    public static MovingEntity factory(int texture, int code, int figuresNumber, PointD spawnpoint, double width, double height, int scoreValue, boolean mortal) {
+        MovingEntityFactory[] entitiesClass = {Spider::new};//, Beyblade::new, Virus::new, Matchstick::new, Ufo::new, Hamburger::new, Watermelon::new, Disk::new};
+        if (code >= 0 && code < 1)
+            return entitiesClass[code].create(texture, code, figuresNumber, spawnpoint, width, height, scoreValue, mortal);
+        return null;
     }
 
     public boolean isAlive() {
@@ -60,7 +69,7 @@ public class MovingEntity extends Entity {
         visible = true;
         alive = true;
         deadCounter = DEAD_COUNTER;
-        movingNumber = 0;
+        movementProgress = 0;
         location = spawnpoint.clone();
     }
 
@@ -78,7 +87,7 @@ public class MovingEntity extends Entity {
 
     public void update(PointD playerLocation) {
         if (!alive && deadCounter >= 0)
-            deadCounter -= Timing.scale();
+            deadCounter -= Timing.step();
         if (deadCounter <= 0)
             visible = false;
         if (shoot.isVisible())
@@ -87,44 +96,44 @@ public class MovingEntity extends Entity {
             if (Math.abs(shoot.getX() - location.x) > 400)
                 shoot.setDirection(0);
             if (shootReload > 0)
-                shootReload -= Timing.scale();
+                shootReload -= Timing.step();
             if (shootReload <= 0) {
                 int direction = location.x > playerLocation.x ? Directions.LEFT : Directions.RIGHT;
                 shoot.setLocation(new PointD(location.x + (width / 2 * direction), location.y));
                 shoot.setDirection(direction);
-                shootReload = SHOOT_RELOAD;
+                shootReload = getShootReload();
             }
 
-            double dx = 0, dy = 0;
-            if (code == 0) {
-                dx += Math.cos(movingNumber * 1.8) * 4;
-                dy += Math.sin(movingNumber * 10) * 2;
-            } else if (code == 1) {
-                dx -= Math.sin(movingNumber * 2) * 2.6;
-                dy += Math.cos(movingNumber * 2) * 0.8;
-            } else if (code == 2) {
-                dx -= Math.cos(movingNumber * 4) * 2;
-                dy += Math.sin(movingNumber * 4) * 2;
-                dx -= Math.cos(movingNumber * 15) * 1;
-                dy += Math.sin(movingNumber * 15) * 1;
-            } else if (code == 3)
-                dx += Math.cos(movingNumber * 4) > 0 ? 4 : -4;
-            else if (code == 4) {
-                dx += Math.cos(movingNumber * 4) * 1.4;
-                dy += Math.sin(movingNumber * 4) * 3.4;
-            } else if (code == 5) {
-                dx -= Math.cos(movingNumber * 4) * 2;
-                dy += Math.sin(movingNumber * 4) * 2;
-                dx -= Math.cos(movingNumber * 15) * 1;
-                dy -= Math.sin(movingNumber * 15) * 1;
-            } else if (code == 6) {
-                dx += Math.cos(movingNumber * 8) > 0 ? 3 : -3;
-                dy += Math.sin(movingNumber * 60) * 2;
-            } else if (code == 7)
-                dx += Math.cos(movingNumber * 8) * 10;
-            location.x += dx * Timing.scale();
-            location.y += dy * Timing.scale();
-            movingNumber = (movingNumber + 0.01 * Timing.scale()) % 360;
+//            double dx = 0, dy = 0;
+//            if (code == 0) {
+//                dx += Math.cos(movingNumber * 1.8) * 4;
+//                dy += Math.sin(movingNumber * 10) * 2;
+//            } else if (code == 1) {
+//                dx -= Math.sin(movingNumber * 2) * 2.6;
+//                dy += Math.cos(movingNumber * 2) * 0.8;
+//            } else if (code == 2) {
+//                dx -= Math.cos(movingNumber * 4) * 2;
+//                dy += Math.sin(movingNumber * 4) * 2;
+//                dx -= Math.cos(movingNumber * 15) * 1;
+//                dy += Math.sin(movingNumber * 15) * 1;
+//            } else if (code == 3)
+//                dx += Math.cos(movingNumber * 4) > 0 ? 4 : -4;
+//            else if (code == 4) {
+//                dx += Math.cos(movingNumber * 4) * 1.4;
+//                dy += Math.sin(movingNumber * 4) * 3.4;
+//            } else if (code == 5) {
+//                dx -= Math.cos(movingNumber * 4) * 2;
+//                dy += Math.sin(movingNumber * 4) * 2;
+//                dx -= Math.cos(movingNumber * 15) * 1;
+//                dy -= Math.sin(movingNumber * 15) * 1;
+//            } else if (code == 6) {
+//                dx += Math.cos(movingNumber * 8) > 0 ? 3 : -3;
+//                dy += Math.sin(movingNumber * 60) * 2;
+//            } else if (code == 7)
+//                dx += Math.cos(movingNumber * 8) * 10;
+            double dtNorm = Timing.step() / getMovementDuration();
+            movementProgress = (movementProgress + dtNorm) % 1;
+            location = location.plus(getMovementStep(movementProgress).scale(dtNorm));
         }
     }
 }

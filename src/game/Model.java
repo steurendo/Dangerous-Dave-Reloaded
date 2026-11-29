@@ -38,7 +38,7 @@ public class Model {
     }
 
     public void update() {
-        if (startDelay > 0) startDelay -= Timing.scale() / 60;
+        if (startDelay > 0) startDelay -= Timing.step();
     }
 
     public void setGameFinished(boolean gameFinished) {
