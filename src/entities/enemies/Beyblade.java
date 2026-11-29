@@ -20,7 +20,7 @@ public class Beyblade extends MovingEntity {
     }
 
     @Override
-    public PointD getMovementStep(double t) {
+    public PointD getMovementEquation(double t) {
         double fx = 1;
         double fy = 8;
 

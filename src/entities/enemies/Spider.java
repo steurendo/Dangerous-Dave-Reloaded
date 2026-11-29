@@ -20,7 +20,7 @@ public class Spider extends MovingEntity {
     }
 
     @Override
-    public PointD getMovementStep(double t) {
+    public PointD getMovementEquation(double t) {
         double fx = 1;
         double fy = 8;
 
@@ -31,8 +31,8 @@ public class Spider extends MovingEntity {
         double Fy = 2 * Math.PI * fy;
 
         return new PointD(
-                -Nx * Fx * Math.cos(Fx * t),
-                Ny * Fy * Math.cos(Fy * t)
+                -Nx * Math.sin(Fx * t),
+                Ny * Math.sin(Fy * t)
         );
     }
 }

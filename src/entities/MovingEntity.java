@@ -103,37 +103,9 @@ public abstract class MovingEntity extends Entity implements EntityMovements {
                 shoot.setDirection(direction);
                 shootReload = getShootReload();
             }
-
-//            double dx = 0, dy = 0;
-//            if (code == 0) {
-//                dx += Math.cos(movingNumber * 1.8) * 4;
-//                dy += Math.sin(movingNumber * 10) * 2;
-//            } else if (code == 1) {
-//                dx -= Math.sin(movingNumber * 2) * 2.6;
-//                dy += Math.cos(movingNumber * 2) * 0.8;
-//            } else if (code == 2) {
-//                dx -= Math.cos(movingNumber * 4) * 2;
-//                dy += Math.sin(movingNumber * 4) * 2;
-//                dx -= Math.cos(movingNumber * 15) * 1;
-//                dy += Math.sin(movingNumber * 15) * 1;
-//            } else if (code == 3)
-//                dx += Math.cos(movingNumber * 4) > 0 ? 4 : -4;
-//            else if (code == 4) {
-//                dx += Math.cos(movingNumber * 4) * 1.4;
-//                dy += Math.sin(movingNumber * 4) * 3.4;
-//            } else if (code == 5) {
-//                dx -= Math.cos(movingNumber * 4) * 2;
-//                dy += Math.sin(movingNumber * 4) * 2;
-//                dx -= Math.cos(movingNumber * 15) * 1;
-//                dy -= Math.sin(movingNumber * 15) * 1;
-//            } else if (code == 6) {
-//                dx += Math.cos(movingNumber * 8) > 0 ? 3 : -3;
-//                dy += Math.sin(movingNumber * 60) * 2;
-//            } else if (code == 7)
-//                dx += Math.cos(movingNumber * 8) * 10;
             double dtNorm = Timing.step() / getMovementDuration();
             movementProgress = (movementProgress + dtNorm) % 1;
-            location = location.plus(getMovementStep(movementProgress).scale(dtNorm));
+            location = spawnpoint.plus(getMovementEquation(movementProgress));
         }
     }
 }

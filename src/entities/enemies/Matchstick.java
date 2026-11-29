@@ -20,11 +20,12 @@ public class Matchstick extends MovingEntity {
     }
 
     @Override
-    public PointD getMovementStep(double t) {
-        double Ax = 10 * 32 * 2d;
+    public PointD getMovementEquation(double t) {
+        t = (t + 0.75) % 1;
+        double Ax = 10 * 32;
 
         return new PointD(
-                t <= 0.5 ? Ax : -Ax,
+                -0.5 + 2 * Ax * (t < 0.5 ? t : (1 - t)),
                 0
         );
     }
