@@ -21,18 +21,12 @@ public class Ufo extends MovingEntity {
 
     @Override
     public PointD getMovementEquation(double t) {
-        double fx = 1;
-        double fy = 1;
-
-        double Nx = 3 * 32 / 2d;
-        double Ny = 6 * 32 / 2d;
-
-        double Fx = 2 * Math.PI * fx;
-        double Fy = 2 * Math.PI * fy;
+        double Nx = 3;
+        double Ny = 6;;
 
         return new PointD(
-                Nx * Math.sin(Fx * t),
-                Ny * (1 - Math.cos(Fy * t))
-        );
+                Nx/2 * Math.sin(2 * Math.PI * t),
+                Ny/2 * (1 - Math.cos(2 * Math.PI * t))
+        ).scale(32);
     }
 }

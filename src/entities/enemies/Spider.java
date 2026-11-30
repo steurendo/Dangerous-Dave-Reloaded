@@ -24,15 +24,15 @@ public class Spider extends MovingEntity {
         double fx = 1;
         double fy = 8;
 
-        double Nx = 20 * 32 / 2d;
-        double Ny = 2 * 32 / 2d;
+        double Nx = 20;
+        double Ny = 2;
 
         double Fx = 2 * Math.PI * fx;
         double Fy = 2 * Math.PI * fy;
 
         return new PointD(
-                -Nx * Math.sin(Fx * t),
-                Ny * Math.sin(Fy * t)
-        );
+                Nx/2 * (1 - Math.cos(Fx * t)),
+                -Ny/2 * Math.sin(Fy * t)
+        ).scale(32);
     }
 }

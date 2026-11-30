@@ -16,23 +16,21 @@ public class Watermelon extends MovingEntity {
 
     @Override
     public double getMovementDuration() {
-        return 10;
+        return 1.2;
     }
 
     @Override
     public PointD getMovementEquation(double t) {
-        double fx = 1;
-        double fy = 8;
+        double fy = 6;
 
-        double Nx = 20 * 32 / 2d;
-        double Ny = 2 * 32 / 2d;
+        double Ax = 4;
+        double Ny = 0.2;
 
-        double Fx = 2 * Math.PI * fx;
         double Fy = 2 * Math.PI * fy;
 
         return new PointD(
-                -Nx * Fx * Math.cos(Fx * t),
-                Ny * Fy * Math.cos(Fy * t)
-        );
+                Ax * 2 * (t < 0.5 ? t : (1 - t)),
+                Ny/2 * Math.cos(Fy * t)
+        ).scale(32);
     }
 }
