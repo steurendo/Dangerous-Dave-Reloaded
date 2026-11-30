@@ -22,7 +22,7 @@ public class Ufo extends MovingEntity {
     @Override
     public PointD getMovementEquation(double t) {
         double Nx = 3;
-        double Ny = 6;;
+        double Ny = 6;
 
         return new PointD(
                 Nx/2 * Math.sin(2 * Math.PI * t),
