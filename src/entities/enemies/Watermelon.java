@@ -10,11 +10,6 @@ public class Watermelon extends MovingEntity {
     }
 
     @Override
-    public double getShootReload() {
-        return 3;
-    }
-
-    @Override
     public double getMovementDuration() {
         return 1.2;
     }

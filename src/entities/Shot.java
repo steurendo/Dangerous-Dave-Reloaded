@@ -5,13 +5,13 @@ import utils.Timing;
 
 import static entities.Directions.STILL;
 
-public class Shoot {
+public class Shot {
     private final static double SPEED = 5;
 
     private PointD location;
     private int direction;
 
-    public Shoot() {
+    public Shot() {
         location = new PointD();
         direction = STILL;
     }
@@ -46,6 +46,10 @@ public class Shoot {
 
     public void update() {
         location.x += direction * SPEED * Timing.scale();
+    }
+
+    public boolean isInRange(PointD playerLocation) {
+        return Math.abs(playerLocation.x - location.x) < 400;
     }
 
     public void reset() {

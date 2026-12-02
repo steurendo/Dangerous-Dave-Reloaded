@@ -10,11 +10,6 @@ public class Matchstick extends MovingEntity {
     }
 
     @Override
-    public double getShootReload() {
-        return 2;
-    }
-
-    @Override
     public double getMovementDuration() {
         return 2.3;
     }

@@ -6,7 +6,7 @@ import utils.Timing;
 import static game.Level.TILES_ALONG_Y;
 
 public class Player {
-    public final static boolean GOD_MODE = true;
+    public final static boolean GOD_MODE = false;
 
     public final static double WIDTH = 22;
     public final static double HEIGHT = 30;
@@ -36,7 +36,7 @@ public class Player {
     private double jumpCooldown;
     private boolean falling;
     private boolean climbing;
-    private final Shoot shoot;
+    private final Shot shot;
     private boolean hasGun;
     private boolean hasTrophy;
     private boolean passedLevel;
@@ -48,7 +48,7 @@ public class Player {
 
     public Player() {
         figureNumber = 0;
-        shoot = new Shoot();
+        shot = new Shot();
         reset();
     }
 
@@ -141,15 +141,15 @@ public class Player {
     }
 
     public boolean canShoot() {
-        return (hasGun && !shoot.isVisible());
+        return (hasGun && !shot.isVisible());
     }
 
     public boolean getIfHasGun() {
         return hasGun;
     }
 
-    public Shoot getShoot() {
-        return shoot;
+    public Shot getShot() {
+        return shot;
     }
 
     public boolean getIfHasTrophy() {
@@ -277,7 +277,7 @@ public class Player {
         jumpCooldown = 0;
         falling = true;
         climbing = false;
-        shoot.setDirection(0);
+        shot.reset();
         hasGun = false;
         hasTrophy = false;
         passedLevel = false;
@@ -301,7 +301,7 @@ public class Player {
         jumpCooldown = 0;
         falling = true;
         climbing = false;
-        shoot.setDirection(0);
+        shot.reset();
         passedLevel = false;
         constantFigureNumber = 0;
         maxFigureNumber = 1;
@@ -322,7 +322,7 @@ public class Player {
         jumpCooldown = 0;
         falling = true;
         climbing = false;
-        shoot.setDirection(0);
+        shot.reset();
         hasGun = false;
         hasTrophy = false;
         passedLevel = false;
@@ -333,10 +333,10 @@ public class Player {
     }
 
     public void update() {
-        if (shoot.isVisible())
-            shoot.update();
-        if (Math.abs(shoot.getX() - location.x) > 400)
-            shoot.setDirection(0);
+        if (shot.isVisible())
+            shot.update();
+        if (Math.abs(shot.getX() - location.x) > 400)
+            shot.reset();
         if (!alive && deadCounter >= 0)
             deadCounter -= Timing.scale();
         if (onJetpack) {
@@ -369,8 +369,8 @@ public class Player {
     }
 
     public void shoot() {
-        shoot.setDirection(directionX);
-        shoot.setLocation(new PointD(location.x + (WIDTH / 2 * directionX), location.y));
+        shot.setDirection(directionX);
+        shot.setLocation(new PointD(location.x + (WIDTH / 2 * directionX), location.y));
     }
 
     public void die() {
@@ -428,11 +428,11 @@ public class Player {
         return false;
     }
 
-    public boolean checkCollisionWithShoot(Shoot shoot) {
+    public boolean checkCollisionWithShot(Shot shot) {
         if (GOD_MODE) return false;
-        PointD shootLocation = shoot.getLocation();
-        return (Math.abs(location.x - shootLocation.x) < WIDTH / 2 + 20 &&
-                shootLocation.y > location.y - BOX_HEIGHT / 2 - 3 &&
-                shootLocation.y < location.y + HEIGHT / 2 + 3);
+        PointD shotLocation = shot.getLocation();
+        return (Math.abs(location.x - shotLocation.x) < WIDTH / 2 + 20 &&
+                shotLocation.y > location.y - BOX_HEIGHT / 2 - 3 &&
+                shotLocation.y < location.y + HEIGHT / 2 + 3);
     }
 }

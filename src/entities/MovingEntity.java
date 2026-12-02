@@ -5,13 +5,12 @@ import utils.PointD;
 import utils.Timing;
 
 public abstract class MovingEntity extends Entity implements EntityMovements {
-    public final static int DEAD_COUNTER = 150;
+    public final static double DEAD_COUNTER = 2.5;
 
     protected final PointD spawnpoint;
-    protected final Shoot shoot;
+    protected final Shot shot;
     protected boolean alive;
     private double deadCounter;
-    protected double shootReload;
     private double movementProgress = 0;
 
     protected MovingEntity(int texture, int code, int figuresNumber, PointD spawnpoint, double width, double height, int scoreValue, boolean mortal) {
@@ -41,8 +40,7 @@ public abstract class MovingEntity extends Entity implements EntityMovements {
         textureHeight = 304;
         alive = true;
         deadCounter = DEAD_COUNTER;
-        shoot = new Shoot();
-        shootReload = 0;
+        shot = new Shot();
     }
 
     @FunctionalInterface
@@ -61,8 +59,18 @@ public abstract class MovingEntity extends Entity implements EntityMovements {
         return alive;
     }
 
-    public Shoot getShoot() {
-        return shoot;
+    public Shot getShot() {
+        return shot;
+    }
+
+    private boolean canShot(PointD playerLocation) {
+        return shot.getDirection() == Directions.STILL && Math.abs(playerLocation.x - location.x) < 400;
+    }
+
+    private void shotTowardsPlayer(PointD playerLocation) {
+        int direction = location.x > playerLocation.x ? Directions.LEFT : Directions.RIGHT;
+        shot.setLocation(new PointD(location.x + (width / 2 * direction), location.y));
+        shot.setDirection(direction);
     }
 
     public void init() {
@@ -77,12 +85,12 @@ public abstract class MovingEntity extends Entity implements EntityMovements {
         alive = false;
     }
 
-    public boolean checkCollisionWithShoot(Shoot shoot) {
-        PointD shootLocation;
+    public boolean checkCollisionWithShot(Shot shot) {
+        PointD shotLocation;
 
-        shootLocation = shoot.getLocation();
-        return (Math.abs(location.x - shootLocation.x) < width / 2 + 8 &&
-                Math.abs(location.y - shootLocation.y) < height / 2 + 3);
+        shotLocation = shot.getLocation();
+        return (Math.abs(location.x - shotLocation.x) < width / 2 + 8 &&
+                Math.abs(location.y - shotLocation.y) < height / 2 + 3);
     }
 
     public void update(PointD playerLocation) {
@@ -90,19 +98,13 @@ public abstract class MovingEntity extends Entity implements EntityMovements {
             deadCounter -= Timing.step();
         if (deadCounter <= 0)
             visible = false;
-        if (shoot.isVisible())
-            shoot.update();
+        if (shot.isVisible())
+            shot.update();
+        if (!shot.isInRange(playerLocation))
+            shot.reset();
         if (alive) {
-            if (Math.abs(shoot.getX() - location.x) > 400)
-                shoot.setDirection(0);
-            if (shootReload > 0)
-                shootReload -= Timing.step();
-            if (shootReload <= 0) {
-                int direction = location.x > playerLocation.x ? Directions.LEFT : Directions.RIGHT;
-                shoot.setLocation(new PointD(location.x + (width / 2 * direction), location.y));
-                shoot.setDirection(direction);
-                shootReload = getShootReload();
-            }
+            if (canShot(playerLocation))
+                shotTowardsPlayer(playerLocation);
             double dtNorm = Timing.step() / getMovementDuration();
             movementProgress = (movementProgress + dtNorm) % 1;
             location = spawnpoint.plus(getMovementEquation(movementProgress));

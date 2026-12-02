@@ -285,23 +285,23 @@ public class ScenarioLevel extends Scenario {
                 entity.die();
     }
 
-    private void collisionsWithShoots() {
+    private void collisionsWithShots() {
         Level level = model.getCurrentLevel();
-        Shoot playerShoot = player.getShoot();
+        Shot playerShot = player.getShot();
 
         for (MovingEntity entity : level.getMovingEntities()) {
             if (!entity.isVisible()) continue;
-            Shoot enemyShoot = entity.getShoot();
-            if (enemyShoot.isVisible() &&
-                    level.checkPureCollision(enemyShoot.getX() + enemyShoot.getDirection() * 20, enemyShoot.getY()))
-                enemyShoot.setDirection(0);
-            if (enemyShoot.isVisible() && player.isAlive() && player.checkCollisionWithShoot(enemyShoot)) {
+            Shot enemyShot = entity.getShot();
+            if (enemyShot.isVisible() &&
+                    level.checkPureCollision(enemyShot.getX() + enemyShot.getDirection() * 20, enemyShot.getY()))
+                enemyShot.reset();
+            if (enemyShot.isVisible() && player.isAlive() && player.checkCollisionWithShot(enemyShot)) {
                 player.die();
-                enemyShoot.setDirection(0);
+                enemyShot.reset();
             }
-            if (playerShoot.isVisible() && entity.isAlive() && entity.checkCollisionWithShoot(playerShoot)) {
+            if (playerShot.isVisible() && entity.isAlive() && entity.checkCollisionWithShot(playerShot)) {
                 entity.die();
-                playerShoot.setDirection(0);
+                playerShot.reset();
             }
         }
     }
@@ -332,9 +332,9 @@ public class ScenarioLevel extends Scenario {
             entity.update(player.getLocation());
 
         //SPARO
-        if (player.getShoot().isVisible())
-            if (model.getCurrentLevel().checkPureCollision(player.getShoot().getX() + player.getShoot().getDirection() * 8, player.getShoot().getY()))
-                player.getShoot().setDirection(0);
+        if (player.getShot().isVisible())
+            if (model.getCurrentLevel().checkPureCollision(player.getShot().getX() + player.getShot().getDirection() * 8, player.getShot().getY()))
+                player.getShot().reset();
         if (player.isAlive()) {
             //SPOSTAMENTO ORIZZONTALE
             if (player.getSpeedX() != 0) {
@@ -350,7 +350,7 @@ public class ScenarioLevel extends Scenario {
             if (player.getSpeedY() < Player.JUMP_POWER)
                 player.setSpeedY(Player.JUMP_POWER);
 
-            collisionsWithShoots();
+            collisionsWithShots();
 
             // Player has passed level
             if (player.hasPassedLevel()) model.nextLevel();
@@ -613,15 +613,15 @@ public class ScenarioLevel extends Scenario {
                         glTexCoord2d(((40d * (figureNumber / 5 % 4)) / 720), (58d / 304));
                         glVertex2d(((entity.getX() - 20 - viewport) / 640), ((entity.getY() - OFFSET_Y * 32 + Player.HEIGHT / 2 + 32) / 400));
                     }
-                    if (entity.getShoot().isVisible()) {
-                        glTexCoord2d((((entity.getShoot().getDirection() == Directions.RIGHT ? 0 : 120d) + (figureNumber / 5 % 3 * 40)) / 720), (298d / 304));
-                        glVertex2d(((entity.getShoot().getX() - 20 - viewport) / 640), ((entity.getShoot().getY() - OFFSET_Y * 32 - 3 + 32) / 400));
-                        glTexCoord2d((((entity.getShoot().getDirection() == Directions.RIGHT ? 0 : 120d) + (figureNumber / 5 % 3 * 40) + 40) / 720), (298d / 304));
-                        glVertex2d(((entity.getShoot().getX() + 20 - viewport) / 640), ((entity.getShoot().getY() - OFFSET_Y * 32 - 3 + 32) / 400));
-                        glTexCoord2d((((entity.getShoot().getDirection() == Directions.RIGHT ? 0 : 120d) + (figureNumber / 5 % 3 * 40) + 40) / 720), 1);
-                        glVertex2d(((entity.getShoot().getX() + 20 - viewport) / 640), ((entity.getShoot().getY() - OFFSET_Y * 32 + 3 + 32) / 400));
-                        glTexCoord2d((((entity.getShoot().getDirection() == Directions.RIGHT ? 0 : 120d) + (figureNumber / 5 % 3 * 40)) / 720), 1);
-                        glVertex2d(((entity.getShoot().getX() - 20 - viewport) / 640), ((entity.getShoot().getY() - OFFSET_Y * 32 + 3 + 32) / 400));
+                    if (entity.getShot().isVisible()) {
+                        glTexCoord2d((((entity.getShot().getDirection() == Directions.RIGHT ? 0 : 120d) + (figureNumber / 5 % 3 * 40)) / 720), (298d / 304));
+                        glVertex2d(((entity.getShot().getX() - 20 - viewport) / 640), ((entity.getShot().getY() - OFFSET_Y * 32 - 3 + 32) / 400));
+                        glTexCoord2d((((entity.getShot().getDirection() == Directions.RIGHT ? 0 : 120d) + (figureNumber / 5 % 3 * 40) + 40) / 720), (298d / 304));
+                        glVertex2d(((entity.getShot().getX() + 20 - viewport) / 640), ((entity.getShot().getY() - OFFSET_Y * 32 - 3 + 32) / 400));
+                        glTexCoord2d((((entity.getShot().getDirection() == Directions.RIGHT ? 0 : 120d) + (figureNumber / 5 % 3 * 40) + 40) / 720), 1);
+                        glVertex2d(((entity.getShot().getX() + 20 - viewport) / 640), ((entity.getShot().getY() - OFFSET_Y * 32 + 3 + 32) / 400));
+                        glTexCoord2d((((entity.getShot().getDirection() == Directions.RIGHT ? 0 : 120d) + (figureNumber / 5 % 3 * 40)) / 720), 1);
+                        glVertex2d(((entity.getShot().getX() - 20 - viewport) / 640), ((entity.getShot().getY() - OFFSET_Y * 32 + 3 + 32) / 400));
                     }
                 }
             }
@@ -656,15 +656,15 @@ public class ScenarioLevel extends Scenario {
             }
 
             // Sparo del giocatore
-            if (player.getShoot().isVisible()) {
-                glTexCoord2d(((player.getShoot().getDirection() == Directions.RIGHT ? 0 : 16d) / 720), (292d / 304));
-                glVertex2d(((player.getShoot().getX() - 8 - viewport) / 640), ((player.getShoot().getY() - OFFSET_Y * 32 - 3 + 32) / 400));
-                glTexCoord2d((((player.getShoot().getDirection() == Directions.RIGHT ? 0 : 16d) + 16) / 720), (292d / 304));
-                glVertex2d(((player.getShoot().getX() + 8 - viewport) / 640), ((player.getShoot().getY() - OFFSET_Y * 32 - 3 + 32) / 400));
-                glTexCoord2d((((player.getShoot().getDirection() == Directions.RIGHT ? 0 : 16d) + 16) / 720), (298d / 304));
-                glVertex2d(((player.getShoot().getX() + 8 - viewport) / 640), ((player.getShoot().getY() - OFFSET_Y * 32 + 3 + 32) / 400));
-                glTexCoord2d(((player.getShoot().getDirection() == Directions.RIGHT ? 0 : 16d) / 720), (298d / 304));
-                glVertex2d(((player.getShoot().getX() - 8 - viewport) / 640), ((player.getShoot().getY() - OFFSET_Y * 32 + 3 + 32) / 400));
+            if (player.getShot().isVisible()) {
+                glTexCoord2d(((player.getShot().getDirection() == Directions.RIGHT ? 0 : 16d) / 720), (292d / 304));
+                glVertex2d(((player.getShot().getX() - 8 - viewport) / 640), ((player.getShot().getY() - OFFSET_Y * 32 - 3 + 32) / 400));
+                glTexCoord2d((((player.getShot().getDirection() == Directions.RIGHT ? 0 : 16d) + 16) / 720), (292d / 304));
+                glVertex2d(((player.getShot().getX() + 8 - viewport) / 640), ((player.getShot().getY() - OFFSET_Y * 32 - 3 + 32) / 400));
+                glTexCoord2d((((player.getShot().getDirection() == Directions.RIGHT ? 0 : 16d) + 16) / 720), (298d / 304));
+                glVertex2d(((player.getShot().getX() + 8 - viewport) / 640), ((player.getShot().getY() - OFFSET_Y * 32 + 3 + 32) / 400));
+                glTexCoord2d(((player.getShot().getDirection() == Directions.RIGHT ? 0 : 16d) / 720), (298d / 304));
+                glVertex2d(((player.getShot().getX() - 8 - viewport) / 640), ((player.getShot().getY() - OFFSET_Y * 32 + 3 + 32) / 400));
             }
 
             glEnd();

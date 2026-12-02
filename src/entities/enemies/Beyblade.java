@@ -26,11 +26,6 @@ public class Beyblade extends MovingEntity {
     }
 
     @Override
-    public double getShootReload() {
-        return 3;
-    }
-
-    @Override
     public double getMovementDuration() {
         return 2.5;
     }
@@ -39,7 +34,7 @@ public class Beyblade extends MovingEntity {
     public PointD getMovementEquation(double t) {
         double position = t * N;
         int n = Math.min((int) position, N - 1);
-        double f = position - n; // avanzamento nel tratto n, da 0 a 1
+        double f = position - n;
         return new PointD(
                 8 + catmullRom(n, 0, f),
                 catmullRom(n, 1, f)
